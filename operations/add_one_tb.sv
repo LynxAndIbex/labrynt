@@ -13,7 +13,7 @@ module add_one_tb;
         test_input = 8'd5;
         #1;
 
-        if (test_input != 8'd5)
+        if (test_output != 8'd6)
             $fatal(1, "Expected 6, got %0d", test_output);
 
         $display("PASS: 5 + 1 = %0d", test_output);
