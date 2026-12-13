@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 
 module add_one_tb;
+    logic [7:0] expected;
     logic [7:0] test_input;
     wire [7:0] test_output;
 
@@ -10,13 +11,15 @@ module add_one_tb;
     );
 
     initial begin
-        test_input = 8'd5;
-        #1;
+        repeat (100) begin
+            test_input = $urandom_range(255,0);
+            expected = test_input + 8'd1;
+            #1;
 
-        if (test_output != 8'd6)
-            $fatal(1, "Expected 6, got %0d", test_output);
-
-        $display("PASS: 5 + 1 = %0d", test_output);
+            if (test_output !== expected)
+                $fatal(1, "Initial input %0d, expected %0d, got %0d", test_input, expected, test_output);
+        end
+        $display("PASS: 100 random inputs");
         $finish;
     end
 endmodule

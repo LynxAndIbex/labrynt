@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 
 module double_tb;
+    logic [7:0] expected;
     logic [7:0] test_input;
     wire [7:0] test_output;
 
@@ -10,13 +11,16 @@ module double_tb;
     );
 
     initial begin
-        test_input = 8'd5;
-        #1;
+        repeat(100) begin
+            test_input = $urandom_range(255,0);
+            expected = test_input << 1;
+            #1;
 
-        if (test_output != 8'd10)
-            $fatal(1, "Expected 10, got %0d", test_output);
+            if (test_output !== expected)
+                $fatal(1, "Input %0d, expected %0d, got %0d", test_input, expected, test_output);
+        end
 
-        $display("PASS: 5 x 2 = %0d", test_output);
+        $display("PASS: 100 random inputs");
         $finish;
     end
 endmodule
