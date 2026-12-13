@@ -4,5 +4,5 @@ module add_one(
 
 );
 
-    assign value_out = value_in + 8'dl;
+    assign value_out = value_in + 8'd1;
 endmodule
