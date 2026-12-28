@@ -16,7 +16,7 @@ module popcount_tb;
             expected = $countones(test_input);
             #1;
 
-            if(test_output !== expected)
+            if(test_ !== expected)
                 $fatal(1, "Test failed, input %0d, expected %0d, returned %0d", test_input, expected, test_output);
         end
     $display("PASS: Passed 100 inputs");
